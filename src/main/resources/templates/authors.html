@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторы</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<h1>Авторы</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Фамилия</th>
+        <th>Страна</th>
+        <th>Действие</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="a : ${authors}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.firstName}"></td>
+        <td th:text="${a.lastName}"></td>
+        <td th:text="${a.country}"></td>
+        <td>
+            <a th:href="@{/authors/edit/{id}(id=${a.id})}">Редактировать</a>
+            <a th:href="@{/authors/delete/{id}(id=${a.id})}">Удалить</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{/authors/new}">Добавить автора</a>
+<br/>
+<a th:href="@{/}">Назад</a>
+</body>
+</html>

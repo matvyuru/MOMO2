@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Книга</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<h1 th:text="${book.id == null ? 'Добавить книгу' : 'Редактировать книгу'}"></h1>
+
+<form th:action="@{/books/save}" th:object="${book}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+    <label>Название: <input type="text" th:field="*{title}"/></label>
+    <label>Год: <input type="number" th:field="*{publishYear}"/></label>
+    <label>Автор:
+        <select name="authorId">
+            <option th:each="a : ${authors}"
+                    th:value="${a.id}"
+                    th:text="${a.lastName + ' ' + a.firstName}"
+                    th:selected="${book.author != null and book.author.id == a.id}">
+            </option>
+        </select>
+    </label>
+    <button type="submit">Сохранить</button>
+</form>
+
+<a th:href="@{/books}">Назад</a>
+</body>
+</html>
